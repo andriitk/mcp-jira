@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling>=1.27"]
+requires = ["hatchling>=1.33.0"]
 build-backend = "hatchling.build"
 
 [project]
@@ -20,13 +20,13 @@ classifiers = [
     "Topic :: Software Development :: Bug Tracking",
 ]
 dependencies = [
-    "fastmcp-slim[server]>=4.1.6,<5",
-    "httpx2>=2.16",
-    "pydantic>=2.14",
-    "pydantic-settings>=2.14",
+    "fastmcp-slim[server]>=4.2.6,<5",
+    "httpx2>=2.16.2",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.3",
     "dependency-injector>=4.49",
-    "uvicorn>=0.54",
-    "loguru>=0.7.3",
+    "uvicorn>=0.55.0",
+    "loguru>=0.8.0",
     "cryptography>=50",
     "pillow>=13",
     "av>=19",
@@ -34,8 +34,8 @@ dependencies = [
 
 [project.optional-dependencies]
 # Shared, encrypted OAuth state for several replicas or serverless. The container image includes both.
-redis = ["py-key-value-aio[redis]>=0.4.6"]
-dynamodb = ["py-key-value-aio[dynamodb]>=0.4.6"]
+redis = ["py-key-value-aio[redis]>=0.5.0"]
+dynamodb = ["py-key-value-aio[dynamodb]>=0.5.0"]
 cloud = ["mcp-jira[redis,dynamodb]"]
 
 [project.urls]
@@ -48,11 +48,11 @@ mcp-jira = "mcp_jira.__main__:run"
 [dependency-groups]
 dev = [
     "pytest>=9.2",
-    "pytest-asyncio>=1.4",
+    "pytest-asyncio>=1.5.0",
     "pytest-cov>=7",
     # Tool schemas are the contract MCP clients see; refresh deliberately: pytest --inline-snapshot=fix
-    "inline-snapshot>=0.36",
-    "ruff>=0.17",
+    "inline-snapshot>=0.37.0",
+    "ruff>=0.17.6",
 ]
 
 [tool.hatch.build.targets.wheel]
